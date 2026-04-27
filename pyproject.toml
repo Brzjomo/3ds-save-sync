@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "3ds-save-sync"
+version = "0.1.0"
+description = "WebDAV-based 3DS save sync tool for Citra emulator"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "webdav4>=0.9.0",
+    "toml>=0.10.2",
+]
+
+[project.scripts]
+3dssavesync = "ds_save_sync.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
