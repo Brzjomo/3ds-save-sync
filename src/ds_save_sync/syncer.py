@@ -236,6 +236,10 @@ class Syncer:
         remote_mf = self.client.list_files(game.save_id)
         meta_mf = self.client.get_meta(game.save_id)
 
+        # Backup local before any potential overwrite
+        if game and self.bm.backup_enabled:
+            self.bm.create_local_backup(game)
+
         for rel_path in sorted(set(local_mf.keys()) | set(remote_mf.keys())):
             in_local = rel_path in local_mf
             in_remote = rel_path in remote_mf

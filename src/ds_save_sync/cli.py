@@ -103,7 +103,7 @@ def _print_result(res, verbose=False):
 # ── CLI group ──
 
 @click.group()
-@click.version_option(version="1.0.0")
+@click.version_option(version="1.0.1")
 def cli():
     """3DS Save Sync — WebDAV-based save sync for Citra emulator."""
 
